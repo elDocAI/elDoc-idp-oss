@@ -50,13 +50,13 @@
         <twelvemonkeys.version>3.15.3</twelvemonkeys.version>
         <shiro.version>3.0.1</shiro.version>
         <jakarta-ee.version>11.0.0</jakarta-ee.version>
-        <langchain4j.version>1.24.0</langchain4j.version>
-        <langchain4j.beta.version>1.24.0-beta34</langchain4j.beta.version>
+        <langchain4j.version>1.24.1</langchain4j.version>
+        <langchain4j.beta.version>1.24.1-beta34</langchain4j.beta.version>
         <awssdk.version>2.57.12</awssdk.version>
         <pdfbox.version>3.0.8</pdfbox.version>
         <zxing.version>3.5.4</zxing.version>
         <slf4j.version>2.0.20</slf4j.version>
-        <graalvm.version>25.4.4.1.1</graalvm.version>
+        <graalvm.version>25.6.5.1</graalvm.version>
         <maven.compiler.release>21</maven.compiler.release>
         <maven.compiler.plugin.showDeprecation>false</maven.compiler.plugin.showDeprecation>
         <maven.compiler.plugin.debug>true</maven.compiler.plugin.debug>
@@ -105,7 +105,7 @@
             <dependency>
                 <groupId>org.mongodb</groupId>
                 <artifactId>mongodb-driver-sync</artifactId>
-                <version>5.13.0</version>
+                <version>5.16.0</version>
             </dependency>
 
             <!-- UI (WEB) -->
@@ -117,13 +117,13 @@
             <dependency>
                 <groupId>org.primefaces</groupId>
                 <artifactId>primefaces</artifactId>
-                <version>17.0.0-SNAPSHOT</version>
+                <version>17.0.0-M1</version>
             </dependency>
             <dependency>
                 <!-- Required by PF TextEditor component when secure="true" -->
                 <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
                 <artifactId>owasp-java-html-sanitizer</artifactId>
-                <version>20261011.1</version>
+                <version>20261110.1</version>
             </dependency>
 
             <!-- Shiro dependencies -->
@@ -226,7 +226,7 @@
             <dependency>
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
-                <version>3.21.0</version>
+                <version>3.22.0</version>
             </dependency>
             <dependency>
                 <groupId>commons-io</groupId>
@@ -490,7 +490,7 @@
             <dependency>
                 <groupId>org.jsoup</groupId>
                 <artifactId>jsoup</artifactId>
-                <version>1.23.2</version>
+                <version>1.24.1</version>
             </dependency>
             <dependency>
                 <groupId>com.google.code.gson</groupId>
@@ -524,12 +524,12 @@
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-core</artifactId>
-                <version>5.24.0</version>
+                <version>5.25.0</version>
             </dependency>
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-junit-jupiter</artifactId>
-                <version>5.24.0</version>
+                <version>5.25.0</version>
             </dependency>
             <dependency>
                 <groupId>org.jboss.weld</groupId>

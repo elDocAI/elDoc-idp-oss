@@ -3,7 +3,6 @@
   <component name="ExternalDependencies">
     <plugin id="HtmlTools" />
     <plugin id="JUnit" />
-    <plugin id="Subversion" />
     <plugin id="com.intellij.beanValidation" />
     <plugin id="com.intellij.cdi" />
     <plugin id="com.intellij.css" />
