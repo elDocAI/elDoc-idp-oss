@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedOn": "2026-11-06",
+  "generatedOn": "2026-12-17",
   "maven": {
     "command": "./mvnw",
     "module": "modules/eldoc-idp-web",
