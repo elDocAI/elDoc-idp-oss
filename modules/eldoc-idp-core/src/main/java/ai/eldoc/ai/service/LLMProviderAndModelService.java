@@ -40,7 +40,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.auth.credentials.*;
-import software.amazon.awssdk.http.apache.ApacheHttpClient;
+import software.amazon.awssdk.http.apache5.Apache5HttpClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.bedrockruntime.BedrockRuntimeClient;
 import software.amazon.awssdk.services.bedrockruntime.BedrockRuntimeClientBuilder;
@@ -319,7 +319,7 @@ public class LLMProviderAndModelService {
         Duration timeoutDuration = timeout == null ? Duration.ofSeconds(60) : Duration.ofSeconds(timeout);
         // We need to explicitly set socket timeout, see: https://repost.aws/articles/AR_A_6aqweQYOR5FCgvM2vdA/solving-read-timed-out-error-and-high-latencies-in-amazon-bedrock-with-aws-java-sdk-client
         builder = builder
-                .httpClientBuilder(ApacheHttpClient.builder()
+                .httpClientBuilder(Apache5HttpClient.builder()
                         .maxConnections(BEDROCK_CONNECTIONS_MAX)
                         .connectionAcquisitionTimeout(Duration.ofSeconds(30))
                         .connectionTimeout(Duration.ofSeconds(5))

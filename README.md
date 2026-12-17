@@ -68,14 +68,14 @@ On **Linux**:
 
 ```bash
 ./mvnw clean verify
-java '-Dai.eldoc.idp-oss.configDir=configs' '-Dai.eldoc.maintenance.password=P@ssw0rd123' -jar modules/eldoc-idp-web/target/elDoc-idp-oss-7.2026.4-server-linux.jar
+java '-Dai.eldoc.idp-oss.configDir=configs' '-Dai.eldoc.maintenance.password=P@ssw0rd123' -jar modules/eldoc-idp-web/target/elDoc-idp-oss-7.2026.4.0-SNAPSHOT-server-linux.jar
 ```
 
 On **Windows**:
 
 ```powershell
 .\mvnw.cmd clean verify
-java '-Dai.eldoc.idp-oss.configDir=configs' '-Dai.eldoc.maintenance.password=P@ssw0rd123' -jar modules/eldoc-idp-web/target/elDoc-idp-oss-7.2026.4-server-win.jar
+java '-Dai.eldoc.idp-oss.configDir=configs' '-Dai.eldoc.maintenance.password=P@ssw0rd123' -jar modules/eldoc-idp-web/target/elDoc-idp-oss-7.2026.4.0-SNAPSHOT-server-win.jar
 ```
 
 For macOS, use `./mvnw clean verify` and the generated `-server-mac.jar`. See [platform requirements](#system-requirements) before building.

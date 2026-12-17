@@ -87,7 +87,7 @@
         <dependency>
             <!-- Required explicitly to support configuring Bedrock http client -->
             <groupId>software.amazon.awssdk</groupId>
-            <artifactId>apache-client</artifactId>
+            <artifactId>apache5-client</artifactId>
             <!-- IMPORTANT! It is also a runtime dependency of an AWS SDK library (transitive from langchain4j-bedrock) - versions need to be in sync  -->
         </dependency>
         <dependency>
