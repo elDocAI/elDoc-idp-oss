@@ -63,6 +63,8 @@
         <!-- Set by the OS/architecture profiles below; unsupported hosts fail before staging. -->
         <javacpp.platform>unsupported</javacpp.platform>
         <native.libs.platform>unsupported</native.libs.platform>
+        <distribution.platform>unsupported</distribution.platform>
+        <distribution.launcher>unsupported</distribution.launcher>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
@@ -558,6 +560,8 @@
             <properties>
                 <javacpp.platform>linux-x86_64</javacpp.platform>
                 <native.libs.platform>linux</native.libs.platform>
+                <distribution.platform>linux-x86_64</distribution.platform>
+                <distribution.launcher>start.sh</distribution.launcher>
             </properties>
         </profile>
         <profile>
@@ -572,6 +576,8 @@
             <properties>
                 <javacpp.platform>linux-x86_64</javacpp.platform>
                 <native.libs.platform>linux</native.libs.platform>
+                <distribution.platform>linux-x86_64</distribution.platform>
+                <distribution.launcher>start.sh</distribution.launcher>
             </properties>
         </profile>
         <profile>
@@ -665,6 +671,8 @@
             <properties>
                 <javacpp.platform>windows-x86_64</javacpp.platform>
                 <native.libs.platform>win</native.libs.platform>
+                <distribution.platform>windows-x86_64</distribution.platform>
+                <distribution.launcher>start.bat</distribution.launcher>
             </properties>
         </profile>
         <profile>
@@ -678,6 +686,8 @@
             <properties>
                 <javacpp.platform>windows-x86_64</javacpp.platform>
                 <native.libs.platform>win</native.libs.platform>
+                <distribution.platform>windows-x86_64</distribution.platform>
+                <distribution.launcher>start.bat</distribution.launcher>
             </properties>
         </profile>
     </profiles>
@@ -738,6 +748,12 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-antrun-plugin</artifactId>
                     <version>3.1.0</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-assembly-plugin</artifactId>
+                    <version>3.8.0</version>
                 </plugin>
 
                 <plugin>

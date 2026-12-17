@@ -1,0 +1,164 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+            launcher: start.sh
+          - runner: windows-2025
+            platform: windows-x86_64
+            launcher: start.bat
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          architecture: x64
+          cache: maven
+
+      - name: Validate revision
+        id: version
+        shell: pwsh
+        run: |
+          $pom = [xml](Get-Content -Raw pom.xml)
+          $revision = [string]$pom.project.properties.revision
+
+          if ($revision -cnotmatch '^[0-9]+\.[0-9]{4}\.[0-9]+\.[0-9]+(-SNAPSHOT)?$') {
+            throw "Invalid Maven revision: $revision"
+          }
+
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_EVENT_NAME -eq 'push') {
+            if ($revision.EndsWith('-SNAPSHOT') -or $env:GITHUB_REF_NAME -cne "v$revision") {
+              throw "Release tag '$env:GITHUB_REF_NAME' does not match Maven revision '$revision'"
+            }
+          }
+
+          "revision=$revision" >> $env:GITHUB_OUTPUT
+
+      - name: Verify third-party license inventory
+        run: python scripts/license_inventory.py --check
+
+      - name: Build and package (Linux)
+        if: runner.os == 'Linux'
+        run: bash ./mvnw -B clean verify -Pdistribution
+
+      - name: Build and package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\mvnw.cmd -B clean verify -Pdistribution
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify distribution contents
+        id: distribution
+        shell: pwsh
+        env:
+          REVISION: ${{ steps.version.outputs.revision }}
+          PLATFORM: ${{ matrix.platform }}
+          LAUNCHER: ${{ matrix.launcher }}
+        run: |
+          $archive = "modules/eldoc-idp-web/target/elDoc-idp-oss-$env:REVISION-$env:PLATFORM.zip"
+          if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) {
+            throw "Missing distribution archive: $archive"
+          }
+
+          $base = "elDoc-idp-oss-$env:REVISION/"
+          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $archive).Path)
+          try {
+            $required = @('elDoc-idp-oss.jar', $env:LAUNCHER, 'LICENSE', 'COMMERCIAL-LICENSE.md', 'THIRD_PARTY_NOTICES.md',
+                          'configs/eldoc-idp-oss.conf', 'configs/eldoc-idp-oss-ai.openrouter.conf')
+            foreach ($file in $required) {
+              $entry = $zip.GetEntry("$base$file")
+              if ($null -eq $entry -or $entry.Length -eq 0) {
+                throw "Missing or empty distribution entry: $base$file"
+              }
+            }
+            $licenseEntries = @($zip.Entries | Where-Object { $_.FullName.StartsWith("${base}licenses/") -and $_.Length -gt 0 })
+            if ($licenseEntries.Count -eq 0) {
+              throw "Missing or empty third-party license bundle"
+            }
+          } finally {
+            $zip.Dispose()
+          }
+
+          "path=$archive" >> $env:GITHUB_OUTPUT
+
+      - name: Generate build provenance
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.distribution.outputs.path }}
+
+      - name: Upload distribution
+        uses: actions/upload-artifact@v7
+        with:
+          name: eldoc-idp-oss-${{ matrix.platform }}
+          path: ${{ steps.distribution.outputs.path }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    name: Prepare draft release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: eldoc-idp-oss-*
+          path: dist
+          merge-multiple: true
+
+      - name: Generate checksums and create draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          cd dist
+          assets=("elDoc-idp-oss-${version}-linux-x86_64.zip" "elDoc-idp-oss-${version}-windows-x86_64.zip")
+
+          for asset in "${assets[@]}"; do
+            test -s "$asset"
+          done
+
+          sha256sum "${assets[@]}" > SHA256SUMS.txt
+
+          gh release create "$GITHUB_REF_NAME" "${assets[@]}" SHA256SUMS.txt \
+            --verify-tag --draft --generate-notes --title "elDoc IDP OSS ${version}"

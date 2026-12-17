@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+    <id>distribution</id>
+    <formats>
+        <format>zip</format>
+    </formats>
+    <includeBaseDirectory>true</includeBaseDirectory>
+    <baseDirectory>elDoc-idp-oss-${revision}</baseDirectory>
+    <fileSets>
+        <fileSet>
+            <directory>${project.basedir}/../../configs</directory>
+            <outputDirectory>configs</outputDirectory>
+        </fileSet>
+        <fileSet>
+            <directory>${project.basedir}/../../licenses</directory>
+            <outputDirectory>licenses</outputDirectory>
+        </fileSet>
+    </fileSets>
+    <files>
+        <file>
+            <source>${project.build.directory}/${project.build.finalName}-${uber.jar.classifier}.jar</source>
+            <outputDirectory>/</outputDirectory>
+            <destName>elDoc-idp-oss.jar</destName>
+        </file>
+        <file>
+            <source>${project.basedir}/../../distribution/bin/${distribution.launcher}</source>
+            <outputDirectory>/</outputDirectory>
+            <fileMode>0755</fileMode>
+        </file>
+        <file>
+            <source>${project.basedir}/../../LICENSE</source>
+            <outputDirectory>/</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/../../COMMERCIAL-LICENSE.md</source>
+            <outputDirectory>/</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/../../THIRD_PARTY_NOTICES.md</source>
+            <outputDirectory>/</outputDirectory>
+        </file>
+    </files>
+</assembly>
