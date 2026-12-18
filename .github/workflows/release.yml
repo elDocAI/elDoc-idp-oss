@@ -70,7 +70,7 @@ jobs:
 
       - name: Build and package (Linux)
         if: runner.os == 'Linux'
-        run: bash ./mvnw -B clean verify -Pdistribution
+        run: ./mvnw -B clean verify -Pdistribution
 
       - name: Build and package (Windows)
         if: runner.os == 'Windows'
@@ -122,10 +122,9 @@ jobs:
       - name: Upload distribution
         uses: actions/upload-artifact@v7
         with:
-          name: eldoc-idp-oss-${{ matrix.platform }}
           path: ${{ steps.distribution.outputs.path }}
+          archive: false
           if-no-files-found: error
-          compression-level: 0
           retention-days: 7
 
   publish:
@@ -139,7 +138,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: eldoc-idp-oss-*
+          pattern: elDoc-idp-oss-*.zip
           path: dist
           merge-multiple: true
 
