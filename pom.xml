@@ -672,7 +672,7 @@
                 <javacpp.platform>windows-x86_64</javacpp.platform>
                 <native.libs.platform>win</native.libs.platform>
                 <distribution.platform>windows-x86_64</distribution.platform>
-                <distribution.launcher>start.bat</distribution.launcher>
+                <distribution.launcher>start.cmd</distribution.launcher>
             </properties>
         </profile>
         <profile>
@@ -687,7 +687,7 @@
                 <javacpp.platform>windows-x86_64</javacpp.platform>
                 <native.libs.platform>win</native.libs.platform>
                 <distribution.platform>windows-x86_64</distribution.platform>
-                <distribution.launcher>start.bat</distribution.launcher>
+                <distribution.launcher>start.cmd</distribution.launcher>
             </properties>
         </profile>
     </profiles>

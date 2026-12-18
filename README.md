@@ -52,39 +52,100 @@ Explore the elDoc IDP user interface. Click any screenshot to view it in full re
 
 You need **JDK 21**, network access, and an AI provider configured for tool calling and vision-language tasks. The application starts its own MongoDB for local evaluation; no separate database installation is needed.
 
-### 1. Connect an AI provider
+### 1. Get elDoc IDP OSS
 
-The default [configuration](configs/eldoc-idp-oss.conf) includes the [OpenRouter preset](configs/eldoc-idp-oss-ai.openrouter.conf). Replace both `YOUR_OPENROUTER_TOKEN` placeholders in that preset with your API token and ensure your provider account has credit. Keep tokens out of Git.
+#### Option A: Download a release (recommended)
 
-You can launch the application without an API token to explore the UI, but document processing requires a configured AI provider.
+If you want to try or use elDoc IDP OSS, we recommend downloading the latest published release. It is ready to run and does not require building the application from source.
 
-For other providers or local models, see [AI Providers / Models](#ai-providers--models).
+Download the appropriate archive from [GitHub Releases](https://github.com/elDocAI/elDoc-idp-oss/releases/latest):
 
-### 2. Build and launch
+- **Linux (x86-64)** — the archive ending in `-linux-x86_64.zip`.
+- **Windows (x86-64)** — the archive ending in `-windows-x86_64.zip`.
 
-Run from the repository root.
+Extract the archive to a directory of your choice. Each distribution includes the executable application, a platform-specific launcher, configuration files, and license materials.
 
-On **Linux**:
+See [System Requirements](#system-requirements) for platform compatibility.
+
+#### Option B: Build from source
+
+If you want to contribute to the project, customize the application, or try the latest development changes, you can build elDoc IDP OSS from source.
+
+The `main` branch may contain unreleased changes. For regular use, we recommend using the latest published release.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/elDocAI/elDoc-idp-oss.git
+cd elDoc-idp-oss
+```
+
+On **Linux and macOS**:
 
 ```bash
 ./mvnw clean verify
-java '-Dai.eldoc.idp-oss.configDir=configs' '-Dai.eldoc.maintenance.password=P@ssw0rd123' -jar modules/eldoc-idp-web/target/elDoc-idp-oss-7.2026.4.0-SNAPSHOT-server-linux.jar
 ```
 
 On **Windows**:
 
 ```powershell
 .\mvnw.cmd clean verify
-java '-Dai.eldoc.idp-oss.configDir=configs' '-Dai.eldoc.maintenance.password=P@ssw0rd123' -jar modules/eldoc-idp-web/target/elDoc-idp-oss-7.2026.4.0-SNAPSHOT-server-win.jar
 ```
 
-For macOS, use `./mvnw clean verify` and the generated `-server-mac.jar`. See [platform requirements](#system-requirements) before building.
+See [Build from Source](#build-from-source) and [System Requirements](#system-requirements) for additional details and platform compatibility.
+
+### 2. Connect an AI provider
+
+The default [configuration](configs/eldoc-idp-oss.conf) includes the [OpenRouter preset](configs/eldoc-idp-oss-ai.openrouter.conf).
+
+Open `configs/eldoc-idp-oss-ai.openrouter.conf` in the extracted distribution or cloned repository. Replace both `YOUR_OPENROUTER_TOKEN` placeholders with your API token and ensure your provider account has credit. Keep tokens out of Git.
+
+You can launch the application without an API token to explore the UI, but document processing requires a configured AI provider.
+
+For other providers or local models, see [AI Providers / Models](#ai-providers--models).
+
+### 3. Launch the application
+
+#### From a downloaded release
+
+Open the extracted distribution directory.
+
+- **Windows:** double-click `start.bat`.
+- **Linux:** run `start.sh` as a program using your file manager (for example, right-click and select **Run as a Program**, if available).
+
+If your Linux file manager does not support running scripts or does not display the application console, open a terminal in the extracted distribution directory and run:
+
+```bash
+./start.sh
+```
+
+The launcher starts the application using the included configuration files. Keep the application running while using the web UI.
+
+#### From source
+
+Run from the repository root.
+
+On **Linux**:
+
+```bash
+java '-Dai.eldoc.idp-oss.configDir=configs' -jar "modules/eldoc-idp-web/target/elDoc-idp-oss-<revision>-server-linux.jar"
+```
+
+On **Windows**:
+
+```powershell
+java '-Dai.eldoc.idp-oss.configDir=configs' -jar "modules/eldoc-idp-web/target/elDoc-idp-oss-<revision>-server-win.jar"
+```
+
+Replace `<revision>` with the project revision defined in the root `pom.xml`.
+
+For macOS, use the generated `-server-mac.jar`. See [platform requirements](#system-requirements) before building.
 
 **Allow several minutes on first launch.** MongoDB and about 1.4 GB of Tesseract language data are downloaded and cached. HTTP 404 responses during initialization are expected; wait for `elDoc: Servlet Context ready` and the login page to become available.
 
-### 3. Process your first document
+### 4. Process your first document
 
-1. Open [localhost:8080](http://localhost:8080/) and sign in as `admin` with the example password `P@ssw0rd123` set above. Choose your own password for subsequent use, or omit the password parameter to generate a password that is printed to the console at startup.
+1. Open [localhost:8080](http://localhost:8080/) and sign in as `admin` using the automatically generated password printed to the console at startup.
 2. Optionally [configure document recognition fields](http://localhost:8080/admin/recoForms.xhtml), or use the default fully automatic processing.
 3. [Upload a document](http://localhost:8080/idp/start.xhtml) and start processing.
 4. Review and validate the extracted results, then export them as CSV from the UI.
@@ -122,14 +183,20 @@ For enterprise features, commercial support, or proprietary/OEM licensing, [cont
 
 ## Project Status
 
-The current source version is **7.2026.4**, aligned with the full elDoc version. OSS provides the core AI document processing workflow for local evaluation and development; this version number does not imply feature parity with the full version.
+elDoc IDP OSS follows the full elDoc versioning scheme with an additional OSS-specific revision number. For example, `7.2026.4.0` is based on elDoc `7.2026.4`, while subsequent OSS revisions may introduce independent improvements and fixes.
+
+See [GitHub Releases](https://github.com/elDocAI/elDoc-idp-oss/releases) for available releases.
+
+OSS provides the core AI document processing workflow for local evaluation and development; version alignment does not imply feature parity with the full version.
 
 
 ## System Requirements
 
-- JDK 21; the Maven Wrapper supplies Maven.
+- JDK 21.
+- Pre-built distributions: Windows x86-64 and Linux x86-64.
 - Native build profiles: Windows x86-64; Linux x86-64 or ARM64; macOS x86-64 or ARM64 (macOS builds have not yet been tested). Embedded MongoDB must also support your OS and architecture.
-- Network access to Maven repositories during builds, MongoDB downloads and GitHub on first launch, and your configured AI endpoint during processing.
+- Network access to MongoDB downloads and GitHub on first launch, and your configured AI endpoint during processing.
+- For source builds, network access to Maven repositories; the Maven Wrapper supplies Maven.
 - Disk space for downloaded OCR language data, MongoDB binaries, and your documents.
 - Write access to database, binary-cache, and OCR language-data directories.
 - On Linux-based systems, the embedded Bytedeco native libraries require **GLIBC 2.35 or later**. Verify the installed GLIBC version using either `ldd --version` or `getconf GNU_LIBC_VERSION` commands.
@@ -168,6 +235,12 @@ The application uses the JVM option if it is set; otherwise, it uses the environ
 If no directory is specified, the application checks the `configs` folder inside the directory you launched Java from. If the file is not there, it checks the `configs` folder in the parent directory, then each parent up to the filesystem root, using the first `eldoc-idp-oss.conf` it finds. For example, launching from the repository root loads `configs/eldoc-idp-oss.conf`; launching from `modules/eldoc-idp-web` also finds that file by walking up to the repository root. If no file is found, the application uses built-in defaults.
 
 A blank or whitespace-only value triggers this automatic search. If the JVM option is set to a blank value, the environment variable is ignored.
+
+### Administrator Password
+
+By default, the application generates an administrator password and prints it to the console at startup.
+
+To specify your own password, use the JVM option `-Dai.eldoc.maintenance.password=<password>`.
 
 ### AI Providers / Models
 

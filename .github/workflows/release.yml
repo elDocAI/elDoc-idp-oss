@@ -32,7 +32,7 @@ jobs:
             launcher: start.sh
           - runner: windows-2025
             platform: windows-x86_64
-            launcher: start.bat
+            launcher: start.cmd
 
     steps:
       - uses: actions/checkout@v7
